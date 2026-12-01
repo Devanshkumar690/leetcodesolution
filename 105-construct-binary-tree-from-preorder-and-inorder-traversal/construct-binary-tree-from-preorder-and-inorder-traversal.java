@@ -28,7 +28,7 @@ class Solution {
 
         idxPre++;
 
-        int id = in.get(node.val);
+         int id = in.get(node.val);
 
         node.left = fun(preorder,inorder,low,id-1);
         node.right = fun(preorder,inorder,id+1,high);
