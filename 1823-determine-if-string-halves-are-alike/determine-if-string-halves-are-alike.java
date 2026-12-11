@@ -5,17 +5,17 @@ class Solution {
     public boolean halvesAreAlike(String s) {
         int l = s.length();
         int count = 0;
-        for(int i = 0 ; i<l;i++){
-            if(i < l/2){
-                if(fun(s.charAt(i))){
-                    count++;
-                }
+        for(int i = 0 ; i<l/2;i++){
+            
+            if(fun(s.charAt(i))){
+                count++;
             }
-            else{
-                if(fun(s.charAt(i))){
+            
+            
+            if(fun(s.charAt(i+l/2))){
                     count--;
-                }
             }
+            
         }
         return count == 0;
     }
