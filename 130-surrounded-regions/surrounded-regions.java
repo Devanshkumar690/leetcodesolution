@@ -30,33 +30,29 @@ class Solution {
         int  m  = board.length;
         int  n = board[0].length;
 
-        //for first row
-        for(int j = 0 ; j<n ;j++){
-            if( board[0][j] == 'O'){
-                dfs( board,m,n,0,j);
-            }
+     // Traverse first and last columns
+    for(int i = 0; i < m; i++) {
+
+         if(board[i][0] == 'O') {
+             dfs(board, m, n, i, 0);
+         }
+
+         if(board[i][n-1] == 'O') {
+             dfs(board, m, n, i, n-1);
+        }
+    }
+
+    // Traverse first and last rows
+    for(int j = 0; j < n; j++) {
+
+        if(board[0][j] == 'O') {
+             dfs(board, m, n, 0, j);
         }
 
-        //last row
-        for(int j = 0 ; j<n ;j++){
-            if( board[m-1][j] == 'O'){
-                dfs( board,m,n,m-1,j);
-            }
+        if(board[m-1][j] == 'O') {
+            dfs(board, m, n, m-1, j);
         }
-        
-        //first column
-        for(int i = 0 ; i<m ;i++){
-            if( board[i][0] == 'O'){
-                dfs( board,m,n,i,0);
-            }
-        }
-        
-        //last column
-        for(int i = 0 ; i<m ;i++){
-            if( board[i][n-1] == 'O'){
-                dfs( board,m,n,i,n-1);
-            }
-        }
+    }
 
         for(int i = 0 ; i< m ; i++){
             for( int j = 0 ; j<n ; j++){
