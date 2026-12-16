@@ -1,6 +1,6 @@
 class Solution {
 
-    class Pair{
+    static class Pair{
         int dis;
         int[] node;
 
@@ -60,6 +60,10 @@ class Solution {
             if(dis > res[row][col]){
                 continue;
             }
+            if(row == m-1 && col == n-1) {
+                return dis;
+}
+
             for(int k=0 ; k<4;k++){
                 int r = row + x[k];
                 int c = col + y[k];
