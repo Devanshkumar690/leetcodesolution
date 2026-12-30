@@ -1,20 +1,12 @@
 class Solution {
     public String removeTrailingZeros(String num) {
 
-        StringBuilder sb = new StringBuilder();
-        boolean nonzero = false;
+        int i = num.length() - 1;
 
-        for(int i = num.length()-1 ;i>=0 ;i--){
-            if(num.charAt(i) != '0'){
-                nonzero = true;
-            }
-            if( !nonzero && num.charAt(i) == '0'){
-
-                continue;
-            }
-            sb.append(num.charAt(i));
+        while(num.charAt(i) == '0') {
+            i--;
         }
-        
-        return sb.reverse().toString();
+
+        return num.substring(0, i + 1);
     }
 }
